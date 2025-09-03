@@ -1,0 +1,1 @@
+from app.routers.public.cadastro import public_router
