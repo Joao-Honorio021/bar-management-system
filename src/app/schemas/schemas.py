@@ -20,6 +20,11 @@ class Funcionario:
 
         class Config:
             from_attributes = True
+class Funcionario_Login(BaseModel):
+    email: str
+    senha: str
+    class Config:
+        from_attributes = True
 
 class Cliente:
     class Base(BaseModel):

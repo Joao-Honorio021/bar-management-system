@@ -1,13 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
-from app.routers.depends.depends import get_db
-from app.schemas.schemas import Funcionario
+
+from routers.depends.depends import get_db
+
+
+from schemas.schemas import Funcionario
 from passlib.context import CryptContext
 
-public_router = APIRouter(prefix="/cadastro", tags=["Cadastro"])
+cadastro_router = APIRouter(prefix="/cadastro", tags=["Cadastro"])
 bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
-@public_router.post("/funcionario")
+@cadastro_router.post("/funcionario")
 async def cadastro(funcionario_schema: Funcionario.Create, db=Depends(get_db)):
 
     conexao, cursor = db

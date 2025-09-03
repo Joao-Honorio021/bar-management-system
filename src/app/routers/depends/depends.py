@@ -1,3 +1,4 @@
+
 import mysql.connector
 
 def get_db():
@@ -7,9 +8,9 @@ def get_db():
         password="victor123",
         database="sistemabar"
     )
-    cursor = conexao.cursor(dictionary=True)  # retorna dict em vez de tupla
+    cursor = conexao.cursor(dictionary=True)  # retorna dict
     try:
-        yield conexao, cursor
+        yield (conexao, cursor)  # ✅ sempre use parênteses
     finally:
         cursor.close()
         conexao.close()
